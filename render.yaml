@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: fgtm-runner
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: RUNNER_KEY
+        generateValue: true
