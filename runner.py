@@ -155,6 +155,13 @@ class H(BaseHTTPRequestHandler):
             return self.reply(200, {'ok': True, 'service': 'fgtm-runner'})
         self.reply(404, {'error': 'not found'})
 
+    def do_HEAD(self):
+        code = 200 if self.path in ('/', '/health') else 404
+        self.send_response(code)
+        self.send_header('content-type', 'application/json')
+        self.send_header('content-length', '0')
+        self.end_headers()
+
     def do_POST(self):
         if self.path != '/run':
             return self.reply(404, {'error': 'not found'})
